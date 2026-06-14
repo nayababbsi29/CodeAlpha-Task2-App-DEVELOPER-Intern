@@ -1,98 +1,183 @@
 *{
-
-margin:0;
-
-padding:0;
-
-box-sizing:border-box;
-
-font-family:'Segoe UI',sans-serif;
-
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
 }
-
 
 body{
-
-background:linear-gradient(
-135deg,
-#4e54c8,
-#8f94fb
-);
-
+  overflow:hidden;
 }
-
 
 .container{
 
-height:100vh;
+  min-height:100vh;
 
-display:flex;
+  display:flex;
 
-justify-content:center;
+  justify-content:center;
 
-align-items:center;
+  align-items:center;
+
+  position:relative;
+
+  background:linear-gradient(
+  135deg,
+  #667eea,
+  #764ba2
+  );
 
 }
+
+
+.circle{
+
+  position:absolute;
+
+  border-radius:50%;
+
+  background:rgba(255,255,255,0.15);
+
+  animation:float 6s infinite ease-in-out;
+
+}
+
+
+.one{
+
+  width:220px;
+
+  height:220px;
+
+  top:8%;
+
+  left:8%;
+
+}
+
+
+.two{
+
+  width:170px;
+
+  height:170px;
+
+  bottom:10%;
+
+  right:10%;
+
+  animation-delay:2s;
+
+}
+
 
 
 .card{
 
-width:380px;
+  width:390px;
 
-min-height:560px;
+  min-height:590px;
 
-background:rgba(255,255,255,0.15);
+  padding:35px;
 
-backdrop-filter:blur(18px);
+  border-radius:35px;
 
-border-radius:35px;
+  background:rgba(255,255,255,0.15);
 
-padding:35px;
+  backdrop-filter:blur(25px);
 
-text-align:center;
+  border:1px solid rgba(255,255,255,0.2);
 
-border:1px solid rgba(255,255,255,0.2);
+  box-shadow:
 
-box-shadow:
+  0 20px 40px rgba(0,0,0,0.3),
 
-0 15px 35px rgba(0,0,0,0.3);
+  0 0 30px rgba(255,255,255,0.1);
 
-animation:fadeIn 1s ease;
+  text-align:center;
+
+  z-index:10;
+
+  animation:fadeIn 1s ease;
 
 }
+
 
 
 h1{
 
-color:white;
+font-size:40px;
+
+font-weight:800;
 
 margin-bottom:35px;
 
+background:
+
+linear-gradient(
+
+90deg,
+
+#ffffff,
+
+#ffeaa7,
+
+#74b9ff
+
+);
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+text-shadow:
+
+0 0 20px rgba(255,255,255,0.4);
+
 }
+
 
 
 .quote{
 
-color:white;
+font-size:30px;
 
-font-size:28px;
+font-weight:600;
 
-line-height:1.7;
+line-height:1.8;
+
+color:#ffffff;
+
+text-shadow:
+
+0 0 10px rgba(255,255,255,0.6),
+
+0 0 20px rgba(255,255,255,0.3);
 
 min-height:180px;
 
-animation:fade 0.5s ease;
+animation:fade .5s ease;
 
 }
+
 
 
 h3{
 
-color:#eee;
+margin-top:25px;
 
-margin-top:20px;
+font-size:20px;
+
+font-weight:600;
+
+color:#ffeaa7;
+
+text-shadow:
+
+0 0 10px rgba(255,234,167,0.5);
 
 }
+
 
 
 .mainBtn{
@@ -101,7 +186,7 @@ margin-top:35px;
 
 width:100%;
 
-padding:15px;
+padding:16px;
 
 border:none;
 
@@ -109,24 +194,52 @@ border-radius:50px;
 
 font-size:18px;
 
-font-weight:bold;
+font-weight:700;
 
 cursor:pointer;
 
-background:white;
+color:white;
 
-color:#4e54c8;
+background:
 
-transition:0.3s;
+linear-gradient(
+
+90deg,
+
+#ff6b6b,
+
+#feca57,
+
+#48dbfb
+
+);
+
+box-shadow:
+
+0 10px 25px rgba(0,0,0,0.3);
+
+transition:all .4s ease;
 
 }
+
 
 
 .mainBtn:hover{
 
-transform:scale(1.08);
+transform:
+
+translateY(-5px)
+
+scale(1.05);
+
+box-shadow:
+
+0 15px 35px
+
+rgba(255,255,255,.35);
 
 }
+
 
 
 .btns{
@@ -135,48 +248,78 @@ display:flex;
 
 justify-content:space-between;
 
-margin-top:20px;
+margin-top:22px;
+
+gap:15px;
 
 }
+
 
 
 .smallBtn{
 
-width:48%;
+flex:1;
 
-padding:12px;
+padding:14px;
 
 border:none;
 
-border-radius:30px;
+border-radius:35px;
 
 cursor:pointer;
 
-font-weight:bold;
+font-size:16px;
 
-transition:0.3s;
+font-weight:700;
+
+color:#4e54c8;
+
+background:white;
+
+transition:.3s;
+
+box-shadow:
+
+0 8px 20px
+
+rgba(0,0,0,0.2);
 
 }
+
 
 
 .smallBtn:hover{
 
-transform:translateY(-4px);
+transform:
+
+translateY(-4px)
+
+scale(1.05);
 
 }
+
 
 
 .footer{
 
-margin-top:30px;
+margin-top:35px;
+
+font-size:15px;
+
+font-weight:700;
 
 color:white;
 
-font-size:14px;
-
 letter-spacing:1px;
 
+text-shadow:
+
+0 0 10px
+
+rgba(255,255,255,0.6);
+
 }
+
 
 
 @keyframes fadeIn{
@@ -185,7 +328,11 @@ from{
 
 opacity:0;
 
-transform:translateY(50px);
+transform:
+
+translateY(60px)
+
+scale(.9);
 
 }
 
@@ -193,11 +340,16 @@ to{
 
 opacity:1;
 
-transform:translateY(0);
+transform:
+
+translateY(0)
+
+scale(1);
 
 }
 
 }
+
 
 
 @keyframes fade{
@@ -206,11 +358,79 @@ from{
 
 opacity:0;
 
+transform:
+
+translateY(20px);
+
 }
 
 to{
 
 opacity:1;
+
+transform:
+
+translateY(0);
+
+}
+
+}
+
+
+
+@keyframes float{
+
+0%{
+
+transform:
+
+translateY(0px);
+
+}
+
+50%{
+
+transform:
+
+translateY(-30px);
+
+}
+
+100%{
+
+transform:
+
+translateY(0px);
+
+}
+
+}
+
+
+
+@media(max-width:500px){
+
+.card{
+
+width:92%;
+
+min-height:auto;
+
+padding:28px;
+
+}
+
+.quote{
+
+font-size:24px;
+
+min-height:140px;
+
+}
+
+h1{
+
+font-size:32px;
 
 }
 

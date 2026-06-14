@@ -3,171 +3,232 @@ import "./App.css";
 
 function App() {
 
-const quotes = [
+  const quotes = [
 
-{text:"Believe you can and you're halfway there.",author:"Theodore Roosevelt"},
+    { text:"Believe you can and you're halfway there.", author:"Theodore Roosevelt" },
 
-{text:"Dream big and dare to fail.",author:"Norman Vaughan"},
+    { text:"Dream big and dare to fail.", author:"Norman Vaughan" },
 
-{text:"Success is not final, failure is not fatal.",author:"Winston Churchill"},
+    { text:"Success is not final, failure is not fatal.", author:"Winston Churchill" },
 
-{text:"Stay hungry, stay foolish.",author:"Steve Jobs"},
+    { text:"Stay hungry, stay foolish.", author:"Steve Jobs" },
 
-{text:"Everything you can imagine is real.",author:"Pablo Picasso"},
+    { text:"Everything you can imagine is real.", author:"Pablo Picasso" },
 
-{text:"It always seems impossible until it's done.",author:"Nelson Mandela"},
+    { text:"It always seems impossible until it's done.", author:"Nelson Mandela" },
 
-{text:"The best way to predict the future is to create it.",author:"Peter Drucker"},
+    { text:"The best way to predict the future is to create it.", author:"Peter Drucker" },
 
-{text:"Don't wait. The time will never be just right.",author:"Napoleon Hill"},
+    { text:"Don't wait. The time will never be just right.", author:"Napoleon Hill" },
 
-{text:"Success is the sum of small efforts repeated daily.",author:"Robert Collier"},
+    { text:"Success is the sum of small efforts repeated daily.", author:"Robert Collier" },
 
-{text:"Hard work beats talent when talent doesn't work hard.",author:"Tim Notke"},
+    { text:"Hard work beats talent when talent doesn't work hard.", author:"Tim Notke" },
 
-{text:"Never stop learning.",author:"Malcolm X"},
+    { text:"Never stop learning.", author:"Malcolm X" },
 
-{text:"Be yourself; everyone else is already taken.",author:"Oscar Wilde"},
+    { text:"Be yourself; everyone else is already taken.", author:"Oscar Wilde" },
 
-{text:"Small steps every day.",author:"Lao Tzu"},
+    { text:"Small steps every day.", author:"Lao Tzu" },
 
-{text:"Great things never come from comfort zones.",author:"Roy T. Bennett"},
+    { text:"Great things never come from comfort zones.", author:"Roy T. Bennett" },
 
-{text:"Dream it. Wish it. Do it.",author:"Walt Disney"},
+    { text:"Dream it. Wish it. Do it.", author:"Walt Disney" },
 
-{text:"Stay positive, work hard, make it happen.",author:"Lou Holtz"},
+    { text:"Stay positive, work hard, make it happen.", author:"Lou Holtz" },
 
-{text:"Make today amazing.",author:"Roy Bennett"},
+    { text:"Make today amazing.", author:"Roy T. Bennett" },
 
-{text:"Be stronger than your excuses.",author:"Benjamin Franklin"},
+    { text:"Be stronger than your excuses.", author:"Benjamin Franklin" },
 
-{text:"Nothing worth having comes easy.",author:"Theodore Roosevelt"},
+    { text:"Nothing worth having comes easy.", author:"Theodore Roosevelt" },
 
-{text:"You are capable of amazing things.",author:"Maya Angelou"},
+    { text:"You are capable of amazing things.", author:"Maya Angelou" },
 
-{text:"Every moment is a fresh beginning.",author:"T.S Eliot"},
+    { text:"Every moment is a fresh beginning.", author:"T.S. Eliot" },
 
-{text:"Action is the foundational key to success.",author:"Pablo Picasso"},
+    { text:"Action is the foundational key to success.", author:"Pablo Picasso" },
 
-{text:"Do one thing every day that scares you.",author:"Eleanor Roosevelt"},
+    { text:"Do one thing every day that scares you.", author:"Eleanor Roosevelt" },
 
-{text:"Try to be a rainbow in someone's cloud.",author:"Maya Angelou"},
+    { text:"Try to be a rainbow in someone's cloud.", author:"Maya Angelou" },
 
-{text:"The secret of getting ahead is getting started.",author:"Mark Twain"},
+    { text:"The secret of getting ahead is getting started.", author:"Mark Twain" },
 
-{text:"Well begun is half done.",author:"Aristotle"},
+    { text:"Well begun is half done.", author:"Aristotle" },
 
-{text:"Turn your wounds into wisdom.",author:"Oprah Winfrey"},
+    { text:"Turn your wounds into wisdom.", author:"Oprah Winfrey" },
 
-{text:"The future belongs to those who prepare for it today.",author:"Malcolm X"},
+    { text:"The future belongs to those who prepare for it today.", author:"Malcolm X" },
 
-{text:"Life is trying things to see if they work.",author:"Ray Bradbury"},
+    { text:"Life is trying things to see if they work.", author:"Ray Bradbury" },
 
-{text:"Do what you can with all you have.",author:"Theodore Roosevelt"}
+    { text:"Do what you can with all you have.", author:"Theodore Roosevelt" }
 
-];
+  ];
 
-const [quote,setQuote]=useState(quotes[0]);
 
-const getNewQuote=()=>{
 
-const random=Math.floor(Math.random()*quotes.length);
+  const [quote, setQuote] = useState(quotes[0]);
 
-setQuote(quotes[random]);
 
-}
 
-const copyQuote=()=>{
+  const getNewQuote = () => {
 
-navigator.clipboard.writeText(
-`${quote.text} - ${quote.author}`
-);
+    let random;
 
-alert("Quote Copied!");
+    do {
 
-}
+      random = Math.floor(Math.random() * quotes.length);
 
-const shareQuote=()=>{
+    }
 
-navigator.clipboard.writeText(
-`${quote.text} - ${quote.author}`
-);
+    while (quotes[random].text === quote.text);
 
-alert("Quote Ready To Share!");
+    setQuote(quotes[random]);
 
-}
+  };
 
-return(
 
-<div className="container">
 
-<div className="card">
+  const copyQuote = () => {
 
-<h1>✨ Quote App</h1>
+    navigator.clipboard.writeText(
 
-<p className="quote">
+      `"${quote.text}" - ${quote.author}`
 
-❝ {quote.text} ❞
+    );
 
-</p>
+    alert("Quote copied successfully 📋");
 
-<h3>
+  };
 
-— {quote.author}
 
-</h3>
 
-<button
+  const shareQuote = () => {
 
-className="mainBtn"
+    const text = `"${quote.text}" - ${quote.author}`;
 
-onClick={getNewQuote}
+    if (navigator.share) {
 
->
+      navigator.share({
 
-New Quote
+        title: "InspireMe",
 
-</button>
+        text: text
 
-<div className="btns">
+      });
 
-<button
+    }
 
-className="smallBtn"
+    else {
 
-onClick={copyQuote}
+      navigator.clipboard.writeText(text);
 
->
+      alert("Quote copied. You can share it now 📤");
 
-📋 Copy
+    }
 
-</button>
+  };
 
-<button
 
-className="smallBtn"
 
-onClick={shareQuote}
+  return (
 
->
+    <div className="container">
 
-📤 Share
+      <div className="circle one"></div>
 
-</button>
+      <div className="circle two"></div>
 
-</div>
 
-<p className="footer">
 
-Developed by Nayab 💙
+      <div className="card">
 
-</p>
+        <h1>
 
-</div>
+          ✨ InspireMe
 
-</div>
+        </h1>
 
-)
+
+
+        <p className="quote">
+
+          ❝ {quote.text} ❞
+
+        </p>
+
+
+
+        <h3>
+
+          — {quote.author}
+
+        </h3>
+
+
+
+        <button
+
+          className="mainBtn"
+
+          onClick={getNewQuote}
+
+        >
+
+          ✨ New Quote
+
+        </button>
+
+
+
+        <div className="btns">
+
+          <button
+
+            className="smallBtn"
+
+            onClick={copyQuote}
+
+          >
+
+            📋 Copy
+
+          </button>
+
+
+
+          <button
+
+            className="smallBtn"
+
+            onClick={shareQuote}
+
+          >
+
+            📤 Share
+
+          </button>
+
+        </div>
+
+
+
+        <p className="footer">
+
+
+        ✦ Random-Quote-Generator-App 
+        ✦ Developed by Nayab Jabbar
+         
+
+        </p>
+
+      </div>
+
+    </div>
+
+  );
 
 }
 
