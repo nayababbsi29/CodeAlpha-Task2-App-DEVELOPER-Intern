@@ -1,38 +1,217 @@
-.App {
-  text-align: center;
+*{
+
+margin:0;
+
+padding:0;
+
+box-sizing:border-box;
+
+font-family:'Segoe UI',sans-serif;
+
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+
+body{
+
+background:linear-gradient(
+135deg,
+#4e54c8,
+#8f94fb
+);
+
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+
+.container{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+
+.card{
+
+width:380px;
+
+min-height:560px;
+
+background:rgba(255,255,255,0.15);
+
+backdrop-filter:blur(18px);
+
+border-radius:35px;
+
+padding:35px;
+
+text-align:center;
+
+border:1px solid rgba(255,255,255,0.2);
+
+box-shadow:
+
+0 15px 35px rgba(0,0,0,0.3);
+
+animation:fadeIn 1s ease;
+
 }
 
-.App-link {
-  color: #61dafb;
+
+h1{
+
+color:white;
+
+margin-bottom:35px;
+
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+
+.quote{
+
+color:white;
+
+font-size:28px;
+
+line-height:1.7;
+
+min-height:180px;
+
+animation:fade 0.5s ease;
+
+}
+
+
+h3{
+
+color:#eee;
+
+margin-top:20px;
+
+}
+
+
+.mainBtn{
+
+margin-top:35px;
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+border-radius:50px;
+
+font-size:18px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+background:white;
+
+color:#4e54c8;
+
+transition:0.3s;
+
+}
+
+
+.mainBtn:hover{
+
+transform:scale(1.08);
+
+}
+
+
+.btns{
+
+display:flex;
+
+justify-content:space-between;
+
+margin-top:20px;
+
+}
+
+
+.smallBtn{
+
+width:48%;
+
+padding:12px;
+
+border:none;
+
+border-radius:30px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+transition:0.3s;
+
+}
+
+
+.smallBtn:hover{
+
+transform:translateY(-4px);
+
+}
+
+
+.footer{
+
+margin-top:30px;
+
+color:white;
+
+font-size:14px;
+
+letter-spacing:1px;
+
+}
+
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+
+transform:translateY(50px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+}
+
+to{
+
+opacity:1;
+
+}
+
 }
